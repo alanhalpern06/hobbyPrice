@@ -1,0 +1,28 @@
+{% extends 'blog/home.html' %}
+{% block content %}
+    {% if postagens%}
+    {% for post in postagens %}
+     <div class="col-4 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <img src="{{post.imagem.url}}" class="img-thumbnail d-md-block" alt="...">
+                            </div>
+                            <div class="col-md-8">
+                                <h5 class="card-title">{{post.nome}}</h5>
+                                <p class="card-text">{{post.legenda}}</p>
+                                <div class="d-flex justify-content-between">
+                                     <a href='{% url "single_post" post.id %}'>Saiba mais</a>
+                                    <a class="text-decoration-none text-dark fw-bold" href="#">{{post.categoria}}</a>
+                                </div>
+                            </div>
+                        </div>
+                    
+                    </div>
+                </div>
+               
+            </div>
+    {% endfor %}
+    {% endif %}
+{% endblock content %}
